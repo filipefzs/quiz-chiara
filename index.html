@@ -101,7 +101,8 @@
     <p class="porcentagem" id="porcentagem"></p>
     <p class="mensagem" id="mensagem"></p>
     <div class="acoes">
-      <button class="principal" id="compartilhar">compartilhar resultado</button>
+      <button class="principal" id="mandar-filipe">mandar meu resultado pro filipe</button>
+      <button class="secundario" id="compartilhar">compartilhar resultado</button>
       <button class="secundario" id="ver-gabarito">ver o gabarito</button>
       <button class="secundario" id="de-novo">jogar de novo</button>
     </div>
@@ -224,6 +225,17 @@ $("ver-gabarito").onclick = e => {
   const gab = $("gabarito");
   gab.classList.toggle("aberto");
   e.target.textContent = gab.classList.contains("aberto") ? "esconder o gabarito" : "ver o gabarito";
+};
+function textoResultado(){
+  const acertos = PERGUNTAS.filter((p, i) => respostas[i] === p.certa).length;
+  const linhas = PERGUNTAS.map((p, i) => {
+    const ok = respostas[i] === p.certa;
+    return (i + 1) + ". " + p.q + "\n   respondi: " + respostas[i] + (ok ? " ✓" : " ✗ (certo: " + p.certa + ")");
+  });
+  return "fiz teu quiz, amor 👀\nacertei " + acertos + " de 30 (" + Math.round(acertos / 30 * 100) + "%)\n\n" + linhas.join("\n");
+}
+$("mandar-filipe").onclick = () => {
+  window.open("https://wa.me/?text=" + encodeURIComponent(textoResultado()), "_blank");
 };
 $("compartilhar").onclick = async () => {
   const acertos = PERGUNTAS.filter((p, i) => respostas[i] === p.certa).length;
