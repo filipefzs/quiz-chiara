@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>se vc errar me deve um beijo</title>
+<title>quanto a chiara conhece o filipe</title>
 <meta name="description" content="quanto a chiara conhece o filipe? 30 perguntas difíceis, sem colar.">
 <style>
   :root{
@@ -80,7 +80,7 @@
 <main>
   <div class="topo">
     <p class="coracao">♡ ♡ ♡</p>
-    <h1>se vc errar<br>me deve um beijo</h1>
+    <h1>quanto a chiara<br>conhece o filipe</h1>
     <p class="sub" id="subtitulo">chiara, são 30 perguntas difíceis sobre o filipe. sem colar, hein.</p>
   </div>
 
@@ -88,7 +88,7 @@
 
   <section class="card" id="inicio">
     <p class="pergunta">quanto vc conhece o filipe de verdade?</p>
-    <p class="intro">uma pergunta por vez, sem voltar. no final sai teu placar — e a gente descobre quantos beijos vc tá devendo.</p>
+    <p class="intro">uma pergunta por vez, sem voltar. no final sai teu placar.</p>
     <button class="principal" id="comecar">começar</button>
   </section>
 
@@ -196,11 +196,11 @@ function mostrarFim(){
   $("porcentagem").textContent = pct + "% de acerto";
   const erros = PERGUNTAS.length - acertos;
   let msg;
-  if(acertos === 30) msg = "30 de 30, chiara. tu conhece o filipe melhor que ele mesmo. nenhum beijo devido — mas ele aceita mesmo assim.";
-  else if(acertos >= 25) msg = "quase perfeito, chiara. só " + erros + (erros === 1 ? " errinho" : " errinhos") + " — já sabe, né? tá devendo " + erros + (erros === 1 ? " beijo" : " beijos") + ".";
-  else if(acertos >= 18) msg = "foi bem, chiara, mas o filipe ainda guarda uns segredos. são " + erros + " beijos devidos, capricha.";
-  else if(acertos >= 10) msg = "hmm, chiara… " + erros + " beijos devidos. o filipe vai cobrar todos, um por um.";
-  else msg = "chiara, a gente precisa conversar. " + erros + " beijos devidos — começa a pagar hoje.";
+  if(acertos === 30) msg = "30 de 30, chiara. tu conhece o filipe melhor que ele mesmo.";
+  else if(acertos >= 25) msg = "quase perfeito, chiara. só " + erros + (erros === 1 ? " errinho" : " errinhos") + ".";
+  else if(acertos >= 18) msg = "foi bem, chiara, mas o filipe ainda guarda uns segredos.";
+  else if(acertos >= 10) msg = "hmm, chiara… tu ainda tem muito o que descobrir sobre o filipe.";
+  else msg = "chiara, a gente precisa conversar. esse placar tá baixo, hein.";
   $("mensagem").textContent = msg;
   $("subtitulo").textContent = "acabou, chiara. olha esse placar:";
   $("fim").hidden = false;
@@ -228,7 +228,7 @@ $("compartilhar").onclick = async () => {
   const acertos = PERGUNTAS.filter((p, i) => respostas[i] === p.certa).length;
   const texto = "fiz o quiz do filipe e acertei " + acertos + " de 30 👀 quero ver vc fazer melhor: " + location.href;
   if(navigator.share){
-    try{ await navigator.share({title: "se vc errar me deve um beijo", text: texto, url: location.href}); }catch(e){}
+    try{ await navigator.share({title: "quanto a chiara conhece o filipe", text: texto, url: location.href}); }catch(e){}
   } else {
     try{
       await navigator.clipboard.writeText(texto);
