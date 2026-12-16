@@ -65,8 +65,6 @@
   .placar small{font-size:.42em;color:var(--suave);letter-spacing:-.03em}
   .porcentagem{text-align:center;color:var(--terracota);font-weight:700;font-size:19px;margin:0 0 14px}
   .mensagem{text-align:center;font-size:18px;line-height:1.55;letter-spacing:-.012em;margin:0 auto;max-width:400px}
-  .gabarito{margin-top:22px;border-top:1px solid var(--linha);padding-top:18px;display:none}
-  .gabarito.aberto{display:block;animation:entra .4s cubic-bezier(.22,1,.36,1)}
   .item{padding:13px 0;border-bottom:1px solid var(--linha)}
   .item:last-child{border-bottom:0}
   .item .q{font-weight:650;font-size:15.5px;line-height:1.4;margin:0 0 5px}
@@ -108,10 +106,7 @@
     <div class="acoes">
       <button class="principal" id="mandar-filipe">mandar meu resultado pro filipe</button>
       <button class="secundario" id="compartilhar">compartilhar resultado</button>
-      <button class="secundario" id="ver-gabarito">ver o gabarito</button>
-      <button class="secundario" id="de-novo">jogar de novo</button>
     </div>
-    <div class="gabarito" id="gabarito"></div>
   </section>
 
   <p class="rodape">feito com carinho, só pra vc ♡</p>
@@ -208,13 +203,6 @@ function mostrarFim(){
   else msg = "chiara, a gente precisa conversar. " + erros + " beijos devidos — começa a pagar hoje.";
   $("mensagem").textContent = msg;
   $("subtitulo").textContent = "acabou, chiara. olha esse placar:";
-  const gab = $("gabarito");
-  gab.innerHTML = PERGUNTAS.map((p, i) => {
-    const ok = respostas[i] === p.certa;
-    return '<div class="item"><p class="q">' + (i + 1) + ". " + p.q + '</p>' +
-      '<p class="r">' + (ok ? '<span class="ok">acertou</span> — ' : '<span class="no">errou</span> — vc disse <b>' + respostas[i] + '</b>, o certo era ') +
-      '<b>' + p.certa + '</b></p></div>';
-  }).join("");
   $("fim").hidden = false;
   window.scrollTo({top: 0, behavior: "smooth"});
 }
@@ -224,12 +212,6 @@ $("comecar").onclick = () => {
   $("barra").hidden = false;
   $("jogo").hidden = false;
   mostrarPergunta();
-};
-$("de-novo").onclick = () => location.reload();
-$("ver-gabarito").onclick = e => {
-  const gab = $("gabarito");
-  gab.classList.toggle("aberto");
-  e.target.textContent = gab.classList.contains("aberto") ? "esconder o gabarito" : "ver o gabarito";
 };
 function textoResultado(){
   const acertos = PERGUNTAS.filter((p, i) => respostas[i] === p.certa).length;
