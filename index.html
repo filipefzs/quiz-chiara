@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>se vc errar me deve um beijo</title>
+<meta name="description" content="quanto a chiara conhece o filipe? 30 perguntas difíceis, sem colar.">
+<style>
+  :root{
+    --linho:#f7f1e8; --card:#fffdf9; --tinta:#3d322c; --suave:#8a7a70;
+    --terracota:#c46a4a; --terracota-claro:#f3ddd2; --linha:#eadfd2;
+    --certo:#5d8a5f; --errado:#b5514a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+    background:var(--linho); color:var(--tinta);
+    min-height:100dvh; display:flex; flex-direction:column; align-items:center;
+    padding:28px 18px 40px;
+  }
+  main{width:100%;max-width:520px;margin:auto 0}
+  .topo{text-align:center;margin-bottom:22px}
+  .topo .coracao{font-size:15px;letter-spacing:.35em;color:var(--terracota);margin:0 0 10px}
+  h1{font-size:clamp(30px,8vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:0}
+  .sub{color:var(--suave);font-size:16px;line-height:1.45;margin:12px auto 0;max-width:400px}
+  .progresso{height:4px;background:var(--linha);border-radius:99px;overflow:hidden;margin:0 2px 18px}
+  .progresso i{display:block;height:100%;width:0;background:var(--terracota);border-radius:99px;transition:width .45s cubic-bezier(.22,1,.36,1)}
+  .card{
+    background:var(--card);border:1px solid var(--linha);border-radius:26px;
+    padding:26px 22px;box-shadow:0 18px 44px rgba(93,64,45,.09);
+    animation:entra .45s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .contador{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--terracota);margin:0 0 10px}
+  .pergunta{font-size:clamp(21px,5.6vw,26px);line-height:1.25;letter-spacing:-.02em;font-weight:700;margin:0 0 20px}
+  .opcoes{display:grid;gap:10px}
+  .opcao{
+    appearance:none;border:1.5px solid var(--linha);background:#fff;color:var(--tinta);
+    font:inherit;font-size:16.5px;line-height:1.35;text-align:left;
+    padding:15px 17px;border-radius:17px;cursor:pointer;width:100%;
+    transition:border-color .18s,background .18s,transform .12s;
+  }
+  .opcao:active{transform:scale(.985)}
+  @media(hover:hover){.opcao:hover{border-color:var(--terracota);background:#fdf6ef}}
+  .opcao.escolhida{border-color:var(--terracota);background:var(--terracota-claro)}
+  .principal{
+    appearance:none;border:0;background:var(--terracota);color:#fff;font:inherit;
+    font-size:17px;font-weight:650;letter-spacing:-.01em;
+    padding:16px 26px;border-radius:99px;cursor:pointer;width:100%;
+    box-shadow:0 12px 26px rgba(196,106,74,.32);transition:transform .12s,opacity .18s;
+  }
+  .principal:active{transform:scale(.98)}
+  .secundario{
+    appearance:none;border:1.5px solid var(--linha);background:transparent;color:var(--tinta);
+    font:inherit;font-size:16px;font-weight:600;padding:14px 22px;border-radius:99px;cursor:pointer;width:100%;
+  }
+  .acoes{display:grid;gap:10px;margin-top:18px}
+  .placar{font-size:clamp(72px,22vw,108px);line-height:1;font-weight:750;letter-spacing:-.05em;text-align:center;margin:8px 0 2px}
+  .placar small{font-size:.42em;color:var(--suave);letter-spacing:-.03em}
+  .porcentagem{text-align:center;color:var(--terracota);font-weight:700;font-size:19px;margin:0 0 14px}
+  .mensagem{text-align:center;font-size:18px;line-height:1.5;margin:0 auto;max-width:400px}
+  .gabarito{margin-top:22px;border-top:1px solid var(--linha);padding-top:18px;display:none}
+  .gabarito.aberto{display:block;animation:entra .4s cubic-bezier(.22,1,.36,1)}
+  .item{padding:13px 0;border-bottom:1px solid var(--linha)}
+  .item:last-child{border-bottom:0}
+  .item .q{font-weight:650;font-size:15.5px;line-height:1.4;margin:0 0 5px}
+  .item .r{font-size:15px;line-height:1.45;margin:0;color:var(--suave)}
+  .item .r b{color:var(--tinta);font-weight:650}
+  .item .ok{color:var(--certo);font-weight:700}
+  .item .no{color:var(--errado);font-weight:700}
+  .rodape{text-align:center;color:var(--suave);font-size:13.5px;margin-top:24px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <p class="coracao">♡ ♡ ♡</p>
+    <h1>se vc errar<br>me deve um beijo</h1>
+    <p class="sub" id="subtitulo">chiara, são 30 perguntas difíceis sobre o filipe. sem colar, hein.</p>
+  </div>
+
+  <div class="progresso" id="barra" hidden><i id="preenchimento"></i></div>
+
+  <section class="card" id="inicio">
+    <p class="pergunta">quanto vc conhece o filipe de verdade?</p>
+    <p style="color:var(--suave);font-size:16px;line-height:1.55;margin:0 0 22px">uma pergunta por vez, sem voltar. no final sai teu placar — e a gente descobre quantos beijos vc tá devendo.</p>
+    <button class="principal" id="comecar">começar</button>
+  </section>
+
+  <section class="card" id="jogo" hidden>
+    <p class="contador" id="contador"></p>
+    <p class="pergunta" id="pergunta"></p>
+    <div class="opcoes" id="opcoes"></div>
+  </section>
+
+  <section class="card" id="fim" hidden>
+    <p class="contador" style="text-align:center">teu placar, chiara</p>
+    <p class="placar"><span id="acertos">0</span><small>/30</small></p>
+    <p class="porcentagem" id="porcentagem"></p>
+    <p class="mensagem" id="mensagem"></p>
+    <div class="acoes">
+      <button class="principal" id="compartilhar">compartilhar resultado</button>
+      <button class="secundario" id="ver-gabarito">ver o gabarito</button>
+      <button class="secundario" id="de-novo">jogar de novo</button>
+    </div>
+    <div class="gabarito" id="gabarito"></div>
+  </section>
+
+  <p class="rodape">feito com carinho, só pra vc ♡</p>
+</main>
+
+<script>
+const PERGUNTAS = [
+  {q:"qual a comida favorita do filipe?", certa:"steak tartare", erradas:["sushi de salmão","pizza de calabresa","hambúrguer artesanal"]},
+  {q:"qual o maior medo dele?", certa:"levar uma facada", erradas:["enxame de abelhas","altura","ficar sem celular"]},
+  {q:"que música ele mais ouve escondido?", certa:"10 minutin de tambor — caralhada", erradas:["devaneio — jorge vercillo","flor do medo — djavan","nothing — steve lacy"]},
+  {q:"qual foi o dia mais marcante de vcs dois?", certa:"todas as vezes do ponto de ônibus", erradas:["assistir homem-aranha","shopping","parque"]},
+  {q:"que mania dele quase ninguém sabe?", certa:"tomar banho em toda e qualquer oportunidade", erradas:["arrumar a cama todo dia","contar os degraus da escada","dormir com a tv ligada"]},
+  {q:"qual o filme favorito dele?", certa:"ele não tem um específico", erradas:["scarface","interestelar","velozes e furiosos"]},
+  {q:"se ele ganhasse r$ 1 milhão hoje, qual a primeira coisa que faria?", certa:"tesouro selic, renda fixa", erradas:["comprar um carro","viajar o mundo","comprar um apartamento"]},
+  {q:"qual o apelido dele?", certa:"amor", erradas:["migo","fiel","boss"]},
+  {q:"qual o lugar favorito dele em maceió?", certa:"qualquer lugar com a chiara", erradas:["ponta verde","jaraguá","praia do francês"]},
+  {q:"qual defeito ele mesmo admite?", certa:"falta de organização na rotina", erradas:["impaciência","teimosia","esquecer de responder mensagem"]},
+  {q:"qual a cor favorita dele?", certa:"cinza", erradas:["preto","azul","verde"]},
+  {q:"pra que time ele torce?", certa:"csa", erradas:["crb","flamengo","ele não liga pra futebol"]},
+  {q:"o que ele sonhava ser quando criança?", certa:"engenheiro", erradas:["jogador de futebol","médico","piloto de avião"]},
+  {q:"o que ele mais odeia que façam com ele?", certa:"mentir pra ele", erradas:["chegar atrasado","mexer no celular dele","falar alto de manhã"]},
+  {q:"qual o talento escondido dele?", certa:"cozinhar", erradas:["desenhar","cantar","fazer mágica com carta"]},
+  {q:"que comida ele nunca comeria de novo?", certa:"mcdonald's", erradas:["sushi","fígado","quiabo"]},
+  {q:"quando ele rende mais?", certa:"madrugada", erradas:["cedinho de manhã","depois do almoço","no fim da tarde"]},
+  {q:"qual a viagem dos sonhos dele?", certa:"costa amalfitana, itália", erradas:["japão","nova york","fernando de noronha"]},
+  {q:"o que ele faz quando tá triste?", certa:"fala com a chiara", erradas:["some por umas horas","vai treinar","fica ouvindo música sozinho"]},
+  {q:"qual a primeira coisa que ele repara numa pessoa?", certa:"cheiro e conduta", erradas:["roupa","sorriso","jeito de falar"]},
+  {q:"qual o doce favorito dele?", certa:"pizza doce", erradas:["brigadeiro","açaí com leite ninho","churros"]},
+  {q:"que matéria ele mais odiava na escola?", certa:"história", erradas:["matemática","química","português"]},
+  {q:"celular ou pc, onde ele vive mais?", certa:"os dois", erradas:["só celular","só pc","nenhum, ele é desligado"]},
+  {q:"qual o presente perfeito pra ele?", certa:"macbook", erradas:["um beijo da chiara","um relógio","um tênis novo"]},
+  {q:"o que ele mais ama em vc, chiara?", certa:"tudo, principalmente o jeito estranho dela", erradas:["o sorriso","o jeito que ela ri","a companhia"]},
+  {q:"quando vcs começaram a namorar?", certa:"quando ele deu uma chance a ela", erradas:["no dia do primeiro beijo","depois do filme do homem-aranha","numa festa de aniversário"]},
+  {q:"que roupa ele mais usa, aquela de sempre?", certa:"all black", erradas:["camisa de time","moletom cinza","jeans e camiseta branca"]},
+  {q:"qual o maior sonho de vida dele?", certa:"virar amigo do kaká", erradas:["poliglota, rico e feliz","morar fora do brasil","ter uma empresa própria"]},
+  {q:"que cheiro ele mais gosta?", certa:"pegasus exclusif", erradas:["cheiro de chuva","café passado","protetor solar"]},
+  {q:"que bebida ele pediria sem pensar duas vezes?", certa:"suco de laranja", erradas:["água com gás, gelo e limão","coca-cola gelada","café sem açúcar"]}
+];
+
+let atual = 0, respostas = [];
+const $ = id => document.getElementById(id);
+
+function embaralhar(a){
+  const x = a.slice();
+  for(let i = x.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [x[i], x[j]] = [x[j], x[i]];
+  }
+  return x;
+}
+
+function mostrarPergunta(){
+  const item = PERGUNTAS[atual];
+  $("contador").textContent = "pergunta " + (atual + 1) + " de " + PERGUNTAS.length;
+  $("pergunta").textContent = item.q;
+  $("preenchimento").style.width = (atual / PERGUNTAS.length * 100) + "%";
+  const caixa = $("opcoes");
+  caixa.innerHTML = "";
+  embaralhar([item.certa, ...item.erradas]).forEach(texto => {
+    const b = document.createElement("button");
+    b.className = "opcao";
+    b.type = "button";
+    b.textContent = texto;
+    b.onclick = () => {
+      b.classList.add("escolhida");
+      [...caixa.children].forEach(o => o.disabled = true);
+      respostas[atual] = texto;
+      setTimeout(() => {
+        atual++;
+        if(atual < PERGUNTAS.length){
+          const jogo = $("jogo");
+          jogo.style.animation = "none"; void jogo.offsetWidth; jogo.style.animation = "";
+          mostrarPergunta();
+        } else mostrarFim();
+      }, 320);
+    };
+    caixa.appendChild(b);
+  });
+}
+
+function mostrarFim(){
+  $("jogo").hidden = true;
+  $("preenchimento").style.width = "100%";
+  const acertos = PERGUNTAS.filter((p, i) => respostas[i] === p.certa).length;
+  const pct = Math.round(acertos / PERGUNTAS.length * 100);
+  $("acertos").textContent = acertos;
+  $("porcentagem").textContent = pct + "% de acerto";
+  const erros = PERGUNTAS.length - acertos;
+  let msg;
+  if(acertos === 30) msg = "30 de 30, chiara. tu conhece o filipe melhor que ele mesmo. nenhum beijo devido — mas ele aceita mesmo assim.";
+  else if(acertos >= 25) msg = "quase perfeito, chiara. só " + erros + (erros === 1 ? " errinho" : " errinhos") + " — já sabe, né? tá devendo " + erros + (erros === 1 ? " beijo" : " beijos") + ".";
+  else if(acertos >= 18) msg = "foi bem, chiara, mas o filipe ainda guarda uns segredos. são " + erros + " beijos devidos, capricha.";
+  else if(acertos >= 10) msg = "hmm, chiara… " + erros + " beijos devidos. o filipe vai cobrar todos, um por um.";
+  else msg = "chiara, a gente precisa conversar. " + erros + " beijos devidos — começa a pagar hoje.";
+  $("mensagem").textContent = msg;
+  $("subtitulo").textContent = "acabou, chiara. olha esse placar:";
+  const gab = $("gabarito");
+  gab.innerHTML = PERGUNTAS.map((p, i) => {
+    const ok = respostas[i] === p.certa;
+    return '<div class="item"><p class="q">' + (i + 1) + ". " + p.q + '</p>' +
+      '<p class="r">' + (ok ? '<span class="ok">acertou</span> — ' : '<span class="no">errou</span> — vc disse <b>' + respostas[i] + '</b>, o certo era ') +
+      '<b>' + p.certa + '</b></p></div>';
+  }).join("");
+  $("fim").hidden = false;
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+$("comecar").onclick = () => {
+  $("inicio").hidden = true;
+  $("barra").hidden = false;
+  $("jogo").hidden = false;
+  mostrarPergunta();
+};
+$("de-novo").onclick = () => location.reload();
+$("ver-gabarito").onclick = e => {
+  const gab = $("gabarito");
+  gab.classList.toggle("aberto");
+  e.target.textContent = gab.classList.contains("aberto") ? "esconder o gabarito" : "ver o gabarito";
+};
+$("compartilhar").onclick = async () => {
+  const acertos = PERGUNTAS.filter((p, i) => respostas[i] === p.certa).length;
+  const texto = "fiz o quiz do filipe e acertei " + acertos + " de 30 👀 quero ver vc fazer melhor: " + location.href;
+  if(navigator.share){
+    try{ await navigator.share({title: "se vc errar me deve um beijo", text: texto, url: location.href}); }catch(e){}
+  } else {
+    try{
+      await navigator.clipboard.writeText(texto);
+      $("compartilhar").textContent = "copiado! cola onde quiser";
+    }catch(e){
+      $("compartilhar").textContent = "copia o link da barra de endereço";
+    }
+  }
+};
+</script>
+</body>
+</html>
